@@ -27,6 +27,9 @@ PACKAGES=(
     # warnings, but they are cheap to have.
     ast-grep
     wget
+    # node itself is not installed here -- fnm manages that per project, and
+    # mason.nvim needs a node on PATH to install several of its LSP servers.
+    fnm
     eza
     bat
     fd

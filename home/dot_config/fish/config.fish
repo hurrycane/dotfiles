@@ -54,6 +54,15 @@ if command -q direnv
     direnv hook fish | source
 end
 
+# node version manager. nvm is deliberately not used: it is a bash/zsh shell
+# function, and sourcing its nvm.sh in fish fails outright on the first
+# assignment. fnm is a binary that emits real fish, so it just works.
+# --use-on-cd switches versions when entering a directory with .node-version
+# or .nvmrc.
+if command -q fnm
+    fnm env --use-on-cd --shell fish | source
+end
+
 # uv
 if test -f $HOME/.local/bin/env.fish
     source $HOME/.local/bin/env.fish
