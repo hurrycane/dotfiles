@@ -20,13 +20,28 @@ The last line clones the repo, runs
 of the CLI stack, then writes every config file into place. That script does not
 install Homebrew. It exits with an error if `brew` is not on the PATH.
 
-To keep the working copy somewhere other than chezmoi's default
-(`~/.local/share/chezmoi`), point `sourceDir` at it in
-`~/.config/chezmoi/chezmoi.toml` — this machine uses:
+### Optional: keep the repo somewhere else
 
-```toml
-sourceDir = "/Users/bogdan/Projects/dotfiles"
+By default `chezmoi init` clones into `~/.local/share/chezmoi`, and that copy is
+the one `chezmoi apply` reads from. To work out of a different checkout (this
+machine uses `~/Projects/dotfiles`), set `sourceDir` in
+`~/.config/chezmoi/chezmoi.toml`. chezmoi does not create this file; write it
+yourself, ideally before running `init` so the clone lands in the right place:
+
 ```
+mkdir -p ~/.config/chezmoi
+echo 'sourceDir = "/Users/bogdan/Projects/dotfiles"' > ~/.config/chezmoi/chezmoi.toml
+chezmoi init --apply git@github.com:hurrycane/dotfiles.git
+```
+
+If you already ran `init` with the default, write the same file, then delete
+`~/.local/share/chezmoi`. Either way, check with:
+
+```
+chezmoi source-path   # should print .../dotfiles/home (see .chezmoiroot)
+```
+
+Without this, edits in a second clone are silently ignored by `chezmoi apply`.
 
 ## Daily use
 
